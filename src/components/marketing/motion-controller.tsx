@@ -60,30 +60,14 @@ export function MotionController() {
       });
     }
 
-    // Stop the only continuous animations when the hero is offscreen or the
-    // browser tab is hidden; no per-frame JavaScript or permanent will-change.
-    const art = document.querySelector<SVGElement>(".hero-art");
-    let artVisible = true;
-    function pauseArt() {
-      art?.toggleAttribute("data-motion-paused", !artVisible || document.hidden);
-    }
-    const artObserver = art ? new IntersectionObserver(([entry]) => {
-      artVisible = entry.isIntersecting;
-      pauseArt();
-    }) : null;
-    if (art) artObserver?.observe(art);
     reducedMotion.addEventListener("change", cancelMotion);
     document.addEventListener("focusin", revealFocused);
-    document.addEventListener("visibilitychange", pauseArt);
 
     return () => {
       observer.disconnect();
-      artObserver?.disconnect();
       active.forEach(animation => animation.cancel());
-      art?.removeAttribute("data-motion-paused");
       reducedMotion.removeEventListener("change", cancelMotion);
       document.removeEventListener("focusin", revealFocused);
-      document.removeEventListener("visibilitychange", pauseArt);
     };
   }, [pathname]);
 

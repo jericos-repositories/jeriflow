@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { Hero } from "@/components/marketing/hero";
@@ -10,6 +9,7 @@ import { PricingTable } from "@/components/marketing/pricing-table";
 import { Faq } from "@/components/marketing/faq";
 import { Cta } from "@/components/marketing/cta";
 import { ButtonLink } from "@/components/ui/button-link";
+import { FocusBoardIllustration } from "@/components/marketing/focus-board-illustration";
 import { audiences, generalFaqs } from "@/lib/content";
 import { pageMetadata } from "@/lib/site-config";
 export const metadata = pageMetadata(
@@ -37,13 +37,7 @@ export default function Home() {
       </section>
       <section className="section section-surface">
         <div className="container split-layout" data-motion-stagger>
-          <Image
-            className="editorial-image"
-            src="/assets/illustrations/focus.svg"
-            width={560}
-            height={320}
-            alt="A focused workspace illustration with a completed task"
-          />
+          <FocusBoardIllustration />
           <div>
             <p className="eyebrow">A LITTLE LESS FRICTION</p>
             <h2>

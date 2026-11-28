@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useEffect, useRef, type ReactNode } from "react";
 
 // The existing creative-flow.svg geometry, grouped so each circle can move
 // independently. Keep the source asset and its provenance unchanged.
@@ -26,8 +28,34 @@ const illustrations: { circle: ReactNode; drawing: ReactNode }[] = [
 ];
 
 export function HeroIllustration() {
+  const artRef = useRef<SVGSVGElement>(null);
+
+  useEffect(() => {
+    const art = artRef.current;
+    if (!art || !("IntersectionObserver" in window)) return;
+    const artElement = art;
+
+    let artVisible = true;
+    function pauseArt() {
+      artElement.toggleAttribute("data-motion-paused", !artVisible || document.hidden);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      artVisible = entry.isIntersecting;
+      pauseArt();
+    });
+
+    observer.observe(artElement);
+    document.addEventListener("visibilitychange", pauseArt);
+
+    return () => {
+      observer.disconnect();
+      artElement.removeAttribute("data-motion-paused");
+      document.removeEventListener("visibilitychange", pauseArt);
+    };
+  }, []);
+
   return (
-    <svg className="hero-art" width="540" height="160" viewBox="0 0 540 160" fill="none" aria-hidden="true" focusable="false">
+    <svg ref={artRef} className="hero-art" width="540" height="160" viewBox="0 0 540 160" fill="none" aria-hidden="true" focusable="false">
       {illustrations.map(({ circle, drawing }, index) => (
         <g className="hero-art-entry" key={index}>
           <g className="hero-art-float">
